@@ -477,7 +477,7 @@ a.row2:hover{border-color:var(--acc)}
       <div class="card wide"><span class="role">Eligible and ready</span><h3>Available full-time now</h3>
         <div class="edu">
           <div><b>MS</b><span>Robotics and Autonomous Systems Engineering<br>Arizona State University</span><em>Graduated Dec 2026<br>GPA 3.7</em></div>
-          <div><b>B.Tech</b><span>Mechanical Engineering<br>CMR Engineering College</span><em>GPA 3.8</em></div>
+          <div><b>B.Tech</b><span>Mechanical Engineering<br>JNTU Hyderabad (CMR Group of Institutions)</span><em>GPA 3.8</em></div>
           <div><b>Work</b><span>F-1, OPT filed</span><em>Eligible for the 24-month STEM extension</em></div>
         </div></div>
       <div class="card wide teaser"><i></i><div><span class="role">In build</span><h3>The peak project is still being built</h3><p>It is not public yet and it will land here first. Stay tuned.</p></div></div>
@@ -1731,14 +1731,35 @@ function thump(p){
     o.connect(gn);gn.connect(ac.destination);o.start(n);o.stop(n+.22);
   }catch(e){}
 }
+let keepEl=null;
+function unlockMobile(){
+  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  try{
+    if(!keepEl){
+      const n=2205,b=new Uint8Array(44+n*2),v=new DataView(b.buffer);
+      const w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+      w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,22050,true);v.setUint32(28,44100,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+      let bin="";for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);
+      keepEl=new Audio("data:audio/wav;base64,"+btoa(bin));keepEl.loop=true;keepEl.setAttribute("playsinline","");
+    }
+    keepEl.play().catch(()=>{});
+  }catch(e){}
+}
+function wakeAudio(){
+  if(audio.want&&audio.ac&&audio.ac.state!=="running"){try{audio.ac.resume()}catch(e){}}
+  if(audio.want&&keepEl&&keepEl.paused)keepEl.play().catch(()=>{});
+}
+["pointerdown","touchend","click","visibilitychange"].forEach(ev=>addEventListener(ev,wakeAudio,{passive:true}));
 function setSound(on){
   audio.want=on;
+  if(on)unlockMobile();
   if(on&&!audio.ac)startAudio();
   if(audio.ac&&audio.master){
     try{audio.ac.resume()}catch(e){}
     const n=audio.ac.currentTime;
     audio.master.gain.cancelScheduledValues(n);
-    audio.master.gain.linearRampToValueAtTime(on?.17:0,n+(on?2.5:.4));
+    audio.master.gain.linearRampToValueAtTime(on?.26:0,n+(on?2.5:.4));
   }
   $("#snd").classList.toggle("mute",!on);
   $("#sndState").textContent=on?"on":"off";
