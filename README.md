@@ -14,7 +14,7 @@ Live site: https://vamshikrishna-gadde.vercel.app
 ## About me
 
 MS in Robotics and Autonomous Systems Engineering, Arizona State University (Dec 2026).
-B.Tech in Mechanical Engineering, CMR Engineering College.
+B.Tech in Mechanical Engineering, JNTU Hyderabad (CMR Group of Institutions).
 Looking for autonomy, field autonomy, perception and robotics engineering roles.
 
 - GitHub: https://github.com/GVK-Engine
