@@ -23,3 +23,7 @@ Looking for autonomy, field autonomy, perception and robotics engineering roles.
 ## Notes
 
 The site is a single static page (`index.html`) with images in `img/` and videos in `vid/`. There is no build step.
+
+## Built with
+
+Plain HTML, CSS and JavaScript. The background is drawn on a canvas and the sound is generated with the Web Audio API, so there are no libraries and no build step.
