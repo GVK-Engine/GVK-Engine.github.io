@@ -2,7 +2,7 @@
 
 Robotics portfolio: perception, autonomy and field robots.
 
-Live site: https://gvk-engine.github.io
+Live site: https://vamshikrishna-gadde.vercel.app
 
 ## What is on the site
 
