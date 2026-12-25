@@ -194,6 +194,8 @@ a.row2:hover{border-color:var(--acc)}
 .edu span{font-size:15px;line-height:1.5;color:var(--paper)}
 .edu em{font-style:normal;font-size:13px;line-height:1.5;color:var(--dim)}
 @media(min-width:760px){.edu>div{grid-template-columns:90px 1fr 260px;gap:18px}}
+.nb{display:inline-block;margin-top:.5em}
+@media(min-width:900px){.nb{white-space:nowrap}}
 .skg{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
 @media(min-width:760px){.skg{grid-template-columns:repeat(3,1fr)}}
 .sk{border:1px solid var(--line);border-radius:16px;background:rgba(8,8,11,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px}
@@ -223,7 +225,7 @@ a.row2:hover{border-color:var(--acc)}
   <div class="wrap">
     <div class="eyebrow"><b>01</b><hr>Chapter</div>
     <h1>Vamshi Krishna Gadde</h1>
-    <p class="lede">Autonomy and perception for ground and air robots, run on twelve physical robots and UAV flight hardware. When a robot misbehaves, I do not assume the code is wrong first.</p>
+    <p class="lede">Autonomy and perception for ground and air robots, run on twelve physical robots and UAV flight hardware.<br><span class="nb">When a robot misbehaves, I do not assume the code is wrong first.</span></p>
     <div class="meta">
       <span class="chip">MS Robotics and Autonomous Systems Engineering, ASU, Dec 2026</span>
       <span class="chip">Autonomy · Field autonomy · Perception</span>
