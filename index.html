@@ -425,6 +425,10 @@ h1{font-size:clamp(26px,8.4vw,40px)}
           <a class="row2" style="grid-column:1/-1" href="https://github.com/GVK-Engine/RAS-SES-598-Space-Robotics-and-AI/tree/main/assignments/Photogrammetry%20and%20Gaussian%20Splatting%20on%20Lunar%20Apollo%2017" target="_blank" rel="noopener"><h4>Apollo 17 photogrammetry <em>Metashape, COLMAP ↗</em></h4><p>Moon surface rebuilt from 15 mission photographs in Metashape. COLMAP was also tried and gave slightly worse results. Gaussian splatting in NeRFStudio trained for about 45 minutes.</p></a>
         </div>
         <div class="pair two">
+          <figure><img class="media fit" src="img/drone_gazebo.jpg" alt="Gazebo view of the drone hovering above a tall cylinder with an ArUco marker on top" loading="lazy"><p class="cap">Gazebo and PX4: drone above the marked cylinder</p></figure>
+          <figure><img class="media fit" src="img/drone_aruco.jpg" alt="Debug image of an ArUco marker detected with id and position overlay" loading="lazy"><p class="cap">ArUco marker detected from the drone camera, id 0, pose overlaid</p></figure>
+        </div>
+        <div class="pair two">
           <figure><video poster="img/p_apollo_splat.jpg" class="media" src="vid/apollo_splat.mp4" muted loop playsinline preload="none" aria-label="Gaussian splat flythrough of an Apollo 17 lunar rock with floating artifacts"></video><p class="cap">Gaussian splat flythrough, 25,000 training steps. Floaters remain: PSNR 16.3, SSIM 0.24</p></figure>
           <figure><img class="media fit" src="img/apollo_mesh_clean.jpg" alt="Photogrammetry mesh of an Apollo 17 lunar rock rendered on white" loading="lazy"><p class="cap">Photogrammetry mesh from 15 photographs, Metashape</p></figure>
         </div>
