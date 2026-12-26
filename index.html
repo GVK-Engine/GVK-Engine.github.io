@@ -646,6 +646,7 @@ const PAL=["#ff2d1f","#ffb020","#35ff8c","#4cc9ff","#ff6a3d","#ff2d1f","#35ff8c"
 const $=s=>document.querySelector(s);
 const secs=[...document.querySelectorAll("main .ch")];
 const stage=$("#stage");
+const heroEye=$("#who .eyebrow");
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const scene={on:false};
 let fire=0;
@@ -1412,6 +1413,7 @@ function frame(ts){
 
   const zoom=tr.on?1+.45*Math.pow(Math.sin(Math.PI*Math.min(1,tr.p)),1.5):1;
   if(tr.on){shake=Math.max(shake,tr.p<.55?.35+.5*Math.random():.9*(1-tr.p)+.1)}
+  if(cur<1.5){const gr=clamp((heroEye.getBoundingClientRect().top-secs[0].getBoundingClientRect().top-22)/H,.2,.6);KF.ugvY[0]=gr;KF.uavY[0]=Math.max(.07,gr-.17)}
   const shx=(Math.random()-.5)*shake*16,shy=(Math.random()-.5)*shake*16;
   g.setTransform(DPR*zoom,0,0,DPR*zoom,DPR*((W/2)*(1-zoom)+shx),DPR*((H/2)*(1-zoom)+shy));
   g.globalCompositeOperation="source-over";g.globalAlpha=1;
