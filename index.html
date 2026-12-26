@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vamshi Krishna Gadde robotics portfolio</title>
-<meta name="claude:search" content="A cinematic scroll portfolio for a robotics engineer working on perception and autonomy for ground and air robots. Floating rocks and amber laser reticle lines react to every touch and mouse move, a tap whips the screen into a new full-screen view, and each view shows a tracked ground robot, a quadcopter or a radar sweep. Six numbered chapters cover measured perception failures, systems with real result images, robots, skills and contact. Similar to a dark defence-tech or sci-fi showreel site.">
+<meta name="claude:search" content="A cinematic scroll portfolio for a robotics engineer working on perception and autonomy for ground and air robots. Floating rocks and neon laser reticle lines react to every touch and mouse move, a tap whips the screen into a new full-screen view, and each view shows a tracked ground robot, a quadcopter or a radar sweep. Six numbered chapters cover measured perception failures, systems with real result images, robots, skills and contact. Similar to a dark defence-tech or sci-fi showreel site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
 --ink:#050507;
@@ -15,7 +15,7 @@
 --dim:rgba(242,237,231,.66);
 --line:rgba(242,237,231,.14);
 --acc:#ff2d1f;
---ok:#b6e35a;
+--ok:#35ff8c;
 --warn:#ffb020;
 --cool:#4cc9ff;
 --display:"Chakra Petch",system-ui,sans-serif;
@@ -83,7 +83,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 @keyframes eq{50%{transform:scaleY(.4)}}
 #chap{list-style:none;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
 #chap button{font-size:12px;color:rgba(242,237,231,.34);display:flex;gap:10px;padding:4px 0;transition:color .3s;text-shadow:0 1px 8px #000}
-#chap button span{font-family:var(--mono);font-size:10px;color:rgba(255,176,0,.7);padding-top:2px}
+#chap button span{font-family:var(--mono);font-size:10px;color:rgba(255,45,31,.6);padding-top:2px}
 #chap button.on{color:var(--paper)}
 #chap button.on span{color:var(--acc)}
 #rail{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:30%;height:36%;width:1px;background:var(--line);z-index:15}
@@ -114,7 +114,7 @@ main{position:relative;z-index:5}
 #who .lede{text-shadow:0 1px 14px rgba(0,0,0,.85);position:relative;isolation:isolate;width:fit-content;max-width:min(100%,780px);display:flex;flex-direction:column;gap:10px}
 .intro .l1{font-family:var(--display);font-weight:600;font-size:clamp(19px,2.6vw,28px);line-height:1.2;color:#fff;letter-spacing:.005em}
 .intro .l2{font-size:clamp(16px,1.9vw,20px);color:#fff;font-weight:400}
-.intro .l3{font-family:var(--display);font-weight:500;font-size:clamp(13px,1.4vw,15px);color:#ffb000;letter-spacing:.04em;padding-left:12px;border-left:3px solid #ffb000;margin-top:4px}
+.intro .l3{font-family:var(--display);font-weight:500;font-size:clamp(13px,1.4vw,15px);color:#ffd60a;letter-spacing:.04em;padding-left:12px;border-left:3px solid #ffd60a;margin-top:4px}
 .eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--dim);margin-bottom:12px}
 .eyebrow b{font-family:var(--mono);font-weight:400;color:var(--acc)}
 .eyebrow hr{width:56px;border:0;height:1px;background:var(--acc);opacity:.7}
@@ -255,7 +255,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
       <span class="chip">MS Robotics and Autonomous Systems Engineering, ASU, Dec 2026</span>
       <span class="chip">Autonomy · Field autonomy · Perception</span>
       <span class="chip">Available full-time</span>
-      <span class="chip" id="chipTihan" role="button" tabindex="0" style="cursor:pointer;border-color:#ffb000;color:#ffb000">Drone Navigation Intern, TiHAN, IIT Hyderabad · 15+ flight tests · 30% faster control setup ↗</span>
+      <span class="chip" id="chipTihan" role="button" tabindex="0" style="cursor:pointer;border-color:#ffd60a;color:#ffd60a">Drone Navigation Intern, TiHAN, IIT Hyderabad · 15+ flight tests · 30% faster control setup ↗</span>
     </div>
     <div class="route" aria-label="Portfolio path">
       <button class="node" type="button" data-go="1"><b>01</b><span>Perceive</span><small>Where robot senses break</small></button>
@@ -591,70 +591,27 @@ h1{font-size:clamp(26px,8.4vw,40px)}
 </div>
 
 <style id="ops">
-:root{--ink:#070906;--paper:#e9e3cf;--dim:rgba(233,227,207,.7);--line:rgba(233,227,207,.17);--acc:#ffb000;--ok:#b6e35a;--warn:#ffb000;--cool:#86bdd6;--stencil:"Saira Stencil One","Chakra Petch",system-ui,sans-serif}
-body{background:var(--ink)}
-#shade{background:linear-gradient(rgba(233,227,207,.05) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(233,227,207,.05) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(rgba(233,227,207,.022) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(233,227,207,.022) 1px,transparent 1px) 0 0/18px 18px,radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.72) 100%),linear-gradient(to top,rgba(0,0,0,.74),transparent 38%)}
-#shade::before{content:"";position:absolute;right:-14vmin;top:50%;width:96vmin;height:96vmin;margin-top:-48vmin;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,176,0,.24) 0 1px,transparent 1px 12vmin),conic-gradient(from 0deg,rgba(255,176,0,.26),rgba(255,176,0,0) 20%,rgba(255,176,0,0) 100%);-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%);opacity:.5;animation:sweep 10s linear infinite}
-@keyframes sweep{to{transform:rotate(360deg)}}
-#hud i{width:30px;height:30px;border-color:var(--acc);opacity:.85}
-#hud i::after{position:absolute;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:rgba(233,227,207,.6);white-space:nowrap;text-transform:uppercase}
-#hud i:nth-child(3)::after{content:attr(data-s);left:40px;bottom:-2px}
-#hud i:nth-child(4)::after{content:attr(data-s);right:40px;bottom:-2px}
-#hud b{background:repeating-linear-gradient(to bottom,var(--acc) 0 1px,transparent 1px 9px)}
-#gate{background:radial-gradient(ellipse at 50% 45%,#12150d 0,#000 70%)}
-#gate::before{content:"SYSTEM CHECK  //  AUDIO LINK";font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--acc)}
-.pill{border-radius:0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(10,12,8,.72);border:1px solid rgba(255,176,0,.4);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
-.pill:hover{background:rgba(255,176,0,.14)}
-.pill.solid{background:var(--acc);color:#140e00;font-weight:500;border-color:var(--acc)}
-.pill.solid:hover{background:#ffc233}
-#dock .pill{font-size:11px;background:rgba(10,12,8,.78)}
-#dock .pill.solid{background:var(--acc);color:#140e00}
-.who{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.who img{border-radius:0;border:1px solid var(--acc);width:32px;height:32px}
-#chap button{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
-#snd{letter-spacing:.14em;text-transform:uppercase;font-size:10px}
-.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:11px}
-.eyebrow b::before{content:"SECTOR "}
-.eyebrow hr{width:84px;height:2px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 12px);opacity:1}
-h1{font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,6.6vw,62px);line-height:1.04}
-h2{font-family:var(--stencil);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(34px,7.6vw,66px);line-height:1}
-.chip{border-radius:0;border:1px solid var(--line);border-left:2px solid var(--acc);background:rgba(10,12,8,.62);font-size:10.5px;letter-spacing:.03em}
-.hint{letter-spacing:.22em}
-.hint::before{content:"+ "}
-.media{border-radius:0;border:1px solid rgba(255,176,0,.3)}
-.cap{font-size:10px;letter-spacing:.05em;color:rgba(233,227,207,.58)}
-.cap::before{content:"\25B8  ";color:var(--acc)}
-.pair figure{position:relative}
-.pair figure::before{content:"";position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--acc);border-left:2px solid var(--acc);z-index:2;pointer-events:none}
-.card,.row2,.sk,.tkx,.node{border-radius:0;background:rgba(10,12,8,.8);border:1px solid var(--line)}
+.card,.row2,.sk,.tkx,.node{border-radius:2px}
 .card{position:relative;border-left:2px solid var(--acc)}
 .card::before,.card::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none}
 .card::before{top:-1px;right:-1px;border-top:1px solid var(--acc);border-right:1px solid var(--acc)}
 .card::after{bottom:-1px;right:-1px;border-bottom:1px solid var(--acc);border-right:1px solid var(--acc)}
-.row2{border-left:2px solid rgba(255,176,0,.6)}
-a.card:hover,a.row2:hover,.node:hover{border-color:var(--acc);transform:none;background:rgba(255,176,0,.07)}
+.row2{border-left:2px solid var(--acc)}
 .node{border-left:2px solid var(--acc)}
 .node b::before{content:"PHASE "}
-.seg{background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 11px)}
-.tag{border-radius:0;font-size:9.5px;letter-spacing:.14em;padding:3px 8px;background:rgba(255,255,255,.03)}
+.eyebrow b::before{content:"SECTOR "}
+.media{border-radius:2px}
+.cap::before{content:"\25B8  ";color:var(--acc)}
+.pair figure{position:relative}
+.pair figure::before{content:"";position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--acc);border-left:2px solid var(--acc);z-index:2;pointer-events:none}
+.tag{border-radius:2px}
 .tag::before{content:"\25A0  ";font-size:7px;vertical-align:1px}
-.tag.done{color:var(--ok);border-color:rgba(182,227,90,.5)}
-.tag.sim{color:var(--cool);border-color:rgba(134,189,214,.5)}
-.go{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
-.group>h3,.kit .card h3,.fit .role,.skn b,.edu b,.tkl{letter-spacing:.16em}
-.tkc span{border-radius:0}
-.sk h4,.card h3,.row2 h4{letter-spacing:.01em}
-#sStat{font-family:var(--stencil);font-weight:400;text-shadow:0 0 26px rgba(255,176,0,.5)}
-#sceneClose{border-radius:0}
-.why li{border-left-color:var(--acc)}
-@media(max-width:760px){#hud i::after{display:none}#shade::before{opacity:.32}}
-@media(max-width:560px){h1{font-size:clamp(24px,7.4vw,36px)}#dock .pill{font-size:10px;letter-spacing:.08em;padding:9px 10px}}
 </style>
 <script>
 const EMAIL="vgadde5@asu.edu";
 const PHOTOS={};
 const NAMES=["Who","Perception","Autonomy","Field","Fit","Contact"];
-const PAL=["#ffb000","#ffb000","#ffb000","#ffb000","#ffb000","#ffb000","#ffb000"];
+const PAL=["#ff2d1f","#ffb020","#35ff8c","#4cc9ff","#ff6a3d","#ff2d1f","#35ff8c"];
 const $=s=>document.querySelector(s);
 const secs=[...document.querySelectorAll("main .ch")];
 const stage=$("#stage");
@@ -736,7 +693,7 @@ const masts=Array.from({length:7},()=>({x:R(),h:.3+R()*.7}));
 let px=0,py=0,tx=0,ty=0,pspeed=0,lastPX=0,lastPY=0,lastPT=0;
 let wob=0,shake=0,flash=0,pokeX=0,pokeY=0;
 const pulses=[];
-let cur=0,target=0,scrollY=0,prevSY=0,t=0,last=0,col=[255,176,0];
+let cur=0,target=0,scrollY=0,prevSY=0,t=0,last=0,col=[255,45,31];
 
 addEventListener("pointermove",e=>{
   tx=(e.clientX/W-.5)*2;ty=(e.clientY/H-.5)*2;
@@ -796,7 +753,7 @@ function go(i){
   if(Math.abs(cur-i)<.35){poke(innerWidth/2,innerHeight/2,.8);secs[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});return}
   warp(()=>{window.scrollTo({top:secs[i].offsetTop,behavior:"instant"});readScroll();cur=i;target=i});
 }
-const SC=["#b6e35a","#86bdd6","#ffb000","#ff7a1a","#e9e3cf"];
+const SC=["#35ff8c","#4cc9ff","#ffb020","#ff6a3d","#ff2d1f"];
 let scN=0,prevFocus=null;
 const sceneEl=$("#scene");
 function openScene(a){
@@ -1173,22 +1130,22 @@ function drawAuto(hy,al){
     for(const yy of [0,o.h])for(const [a,b] of [[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]])C.push([sx(o.x+a,z+b),sy(z+b,yy)]);
     const on=Math.min(1,.55+seen*1.2);
     g.globalAlpha=al*fade*on;
-    g.strokeStyle="#b6e35a";g.lineWidth=1.2;
+    g.strokeStyle="#35ff8c";g.lineWidth=1.2;
     g.beginPath();
     for(let i=0;i<4;i++){const j=(i+1)%4;g.moveTo(C[i][0],C[i][1]);g.lineTo(C[j][0],C[j][1]);g.moveTo(C[i+4][0],C[i+4][1]);g.lineTo(C[j+4][0],C[j+4][1]);g.moveTo(C[i][0],C[i][1]);g.lineTo(C[i+4][0],C[i+4][1])}
     g.stroke();
-    if(on>.5){g.fillStyle="#b6e35a";g.fillText(o.lab+" "+o.conf+" #"+String(o.id).padStart(2,"0"),C[6][0]+4,C[6][1]-4)}
+    if(on>.5){g.fillStyle="#35ff8c";g.fillText(o.lab+" "+o.conf+" #"+String(o.id).padStart(2,"0"),C[6][0]+4,C[6][1]-4)}
   }
   g.globalAlpha=al;
   const pz=[1.5,6,12,19,27,36];
   const pxx=z=>2.4*Math.sin(z*.11+t*.15)*Math.min(1,z/8);
   g.setLineDash([9,7]);g.lineDashOffset=-t*30;
-  g.strokeStyle="#b6e35a";g.lineWidth=2;g.globalAlpha=al*.85;
+  g.strokeStyle="#35ff8c";g.lineWidth=2;g.globalAlpha=al*.85;
   g.beginPath();
   for(let z=0;z<=38;z+=1){z===0?g.moveTo(sx(pxx(z),z),sy(z,0)):g.lineTo(sx(pxx(z),z),sy(z,0))}
   g.stroke();
   g.setLineDash([]);
-  g.fillStyle="#b6e35a";
+  g.fillStyle="#35ff8c";
   for(const z of pz){const s0=Math.max(3,120/(z+ZC));g.globalAlpha=al*.95;g.fillRect(sx(pxx(z),z)-s0/2,sy(z,0)-s0/2,s0,s0)}
   g.globalAlpha=al*.8;g.fillText("PATH, 6 WAYPOINTS",sx(pxx(36),36)+10,sy(36,0)-6);
   g.fillStyle=rgba(col,1);
@@ -1280,7 +1237,7 @@ function drawWorld(al){
     trk.push([d,px0,pz0,c,s2,lt,rr]);
   }
   g.save();
-  const cols=[rgba(col,1),"rgb("+Math.min(255,col[0]*.5+127)+","+Math.min(255,col[1]*.5+127)+","+Math.min(255,col[2]*.5+127)+")","#b6e35a"];
+  const cols=[rgba(col,1),"rgb("+Math.min(255,col[0]*.5+127)+","+Math.min(255,col[1]*.5+127)+","+Math.min(255,col[2]*.5+127)+")","#35ff8c"];
   for(let cl=0;cl<3;cl++){
     g.fillStyle=cols[cl];
     for(let b=0;b<8;b++){
@@ -1314,7 +1271,7 @@ function drawWorld(al){
     g.fillText(lab,Q[6][0]+4,Q[6][1]-4);
     return Q;
   };
-  g.strokeStyle="#b6e35a";g.fillStyle="#b6e35a";
+  g.strokeStyle="#35ff8c";g.fillStyle="#35ff8c";
   const pinged=Math.max(0,1-(t-pingT)/2.2);
   let best=null,bd=95;
   const ptrX=lastPX,ptrY=lastPY;
@@ -1741,39 +1698,54 @@ function startAudio(){
     for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
     audio.noise=nb;
     audio.on=true;
-    const prog=[[55,[220,261.63,329.63,392]],[43.65,[174.61,220,261.63,329.63]],[65.41,[196,261.63,329.63,392]],[49,[196,246.94,293.66,329.63]]];
-    const scale=[440,523.25,587.33,659.25,783.99,880];
-    const len=9;
-    let t0=ac.currentTime+.2,ci=0,nb2=t0+3,lastB=2;
+    const bpm=78,step=60/bpm/2;
+    const prog=[[36.71,[146.83,174.61,220]],[29.14,[116.54,146.83,174.61]],[32.7,[130.81,155.56,196]],[27.5,[110,138.59,164.81]]];
+    const len=step*32;
+    let t0=ac.currentTime+.2,ci=0,tb=t0+len,tk=0,nextBoom=t0+16+Math.random()*10;
     const env=(g,n,a,hold,rel,v)=>{g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+a);g.gain.setValueAtTime(v,n+a+hold);g.gain.exponentialRampToValueAtTime(.0003,n+a+hold+rel)};
     const voice=(type,f,n,dur,v,det,dest,a,rel)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.detune.value=det||0;env(g,n,a,Math.max(.05,dur-a),rel,v);o.connect(g);g.connect(dest);o.start(n);o.stop(n+dur+rel+.1)};
     const chord=n=>{
       const [root,tones]=prog[ci%4];ci++;
-      voice("sine",root,n,len,.32,0,audio.master,2.6,3.2);
-      voice("sine",root*2,n,len,.08,0,audio.master,3,3.2);
-      tones.forEach(f=>{voice("sine",f,n,len,.05,-5,pad,3,3.6);voice("triangle",f,n,len,.025,6,pad,3.4,3.6)});
+      voice("sine",root,n,len,.34,0,audio.master,1.6,2.4);
+      voice("sawtooth",root*2,n,len,.05,-6,pad,2.2,2.6);
+      voice("sawtooth",root*2,n,len,.05,7,pad,2.2,2.6);
+      tones.forEach(f=>{voice("sawtooth",f,n,len,.02,-4,pad,2.6,2.8);voice("triangle",f,n,len,.03,5,pad,2.6,2.8)});
     };
-    const bell=(f,n,v)=>{
-      const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
-      o.type="sine";o.frequency.value=f;o2.type="sine";o2.frequency.value=f*2.01;
-      const g2=ac.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);
-      g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.03);g.gain.exponentialRampToValueAtTime(.0003,n+3.4);
-      o.connect(g);g.connect(audio.master);g.connect(dly);
-      o.start(n);o2.start(n);o.stop(n+3.6);o2.stop(n+3.6);
+    const thump=(n,f0,f1,dur,v,dest)=>{
+      const o=ac.createOscillator(),g=ac.createGain();o.type="sine";
+      o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+dur*.6);
+      g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+dur);
+      o.connect(g);g.connect(dest||audio.master);o.start(n);o.stop(n+dur+.05);
+    };
+    const hiss=(n,type,f,q,dur,v,dest)=>{
+      const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();
+      s.buffer=audio.noise;fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+      g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+dur);
+      s.connect(fl);fl.connect(g);g.connect(dest||audio.master);s.start(n,Math.random());s.stop(n+dur+.05);
+    };
+    const snare=(n,v)=>{hiss(n,"bandpass",2400,.9,.11,v);hiss(n,"highpass",5200,.5,.05,v*.5)};
+    const boom=n=>{
+      hiss(n,"lowpass",170,.7,2.6,.55,dly);hiss(n,"lowpass",170,.7,2.6,.45);
+      thump(n,62,26,1.8,.55);
     };
     const wind=ac.createBufferSource(),wbp=ac.createBiquadFilter(),wg=gainOf(.016);
     wind.buffer=audio.noise;wind.loop=true;wbp.type="bandpass";wbp.frequency.value=420;wbp.Q.value=.8;
     const wl=mk("sine",.07),wlg=gainOf(160);wl.connect(wlg);wlg.connect(wbp.frequency);
     wind.connect(wbp);wbp.connect(wg);wg.connect(audio.master);wind.start();
+    const hits=[[0,"k",1],[4,"s",.7],[6,"s",.28],[7,"s",.32],[8,"k",.9],[10,"k",.6],[12,"s",.75],[13,"s",.3],[14,"s",.36],[15,"s",.44],[16,"k",1],[20,"s",.7],[22,"s",.28],[23,"s",.32],[24,"k",.9],[28,"s",.8],[29,"s",.3],[30,"s",.4],[31,"s",.5]];
     const sched=()=>{
       if(!audio.want||!audio.on)return;
       const horizon=ac.currentTime+.6;
       while(t0<horizon){chord(t0);t0+=len}
-      while(nb2<horizon){
-        let k=Math.floor(Math.random()*scale.length);if(k===lastB)k=(k+2)%scale.length;lastB=k;
-        bell(scale[k],nb2,.05+Math.random()*.03);
-        nb2+=1.8+Math.random()*3.2;
+      while(tb<horizon){
+        hits.forEach(h=>{
+          const n=tb+h[0]*step;
+          if(h[1]==="k"){thump(n,96,44,.5,.55*h[2]);hiss(n,"lowpass",260,.6,.18,.12*h[2])}
+          else snare(n,.16*h[2]);
+        });
+        tb+=len;
       }
+      while(nextBoom<horizon){boom(nextBoom);nextBoom+=18+Math.random()*22}
     };
     audio.t2=setInterval(sched,120);
   }catch(e){audio.on=false}
@@ -1898,31 +1870,6 @@ $("#copy").addEventListener("click",async e=>{
 const vio=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()})},{threshold:.25});
 document.querySelectorAll("main video").forEach(v=>vio.observe(v));
 requestAnimationFrame(frame);
-</script>
-<script>
-(function(){
-const hud=document.getElementById("hud");
-const tick=hud.querySelectorAll("i");
-const names=["01 WHO","02 PERCEPTION","03 AUTONOMY","04 FIELD","05 FIT","06 CONTACT"];
-const secs=[...document.querySelectorAll("main .ch")];
-let sec=0,pct=0,queued=false;
-tick[2].dataset.s="VKG // OPS BRIEF  \u00B7  ROS  PX4  GAZEBO";
-function paint(){
-  queued=false;
-  tick[3].dataset.s="SECTOR "+names[sec]+"  \u00B7  TRK "+String(pct).padStart(3,"0");
-}
-function ask(){if(!queued){queued=true;requestAnimationFrame(paint)}}
-function onScroll(){
-  const max=document.documentElement.scrollHeight-innerHeight;
-  pct=max>0?Math.round(Math.min(1,Math.max(0,scrollY/max))*100):0;
-  const mid=innerHeight*.5;
-  secs.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)sec=i});
-  ask();
-}
-addEventListener("scroll",onScroll,{passive:true});
-addEventListener("resize",onScroll);
-onScroll();
-})();
 </script>
 </body>
 </html>
