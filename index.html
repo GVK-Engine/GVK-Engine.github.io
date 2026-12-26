@@ -226,6 +226,26 @@ a.row2:hover{border-color:var(--acc)}
 .kit .card p{font-size:14px;color:var(--paper)}
 .kit .card p+p{margin-top:6px;color:var(--dim)}
 </style>
+<style>
+@media(max-width:560px){
+#chap,#rail{display:none}
+#top .right{gap:0}
+.ch{padding:84px 16px 92px}
+h1{font-size:clamp(26px,8.4vw,40px)}
+.intro .l2{font-size:16px;line-height:1.4}
+.intro .l3{font-size:12.5px;line-height:1.4}
+.meta{gap:6px;margin-top:14px}
+.chip{font-size:10px;padding:4px 8px;line-height:1.35}
+.ch .route{flex-direction:row;gap:6px;margin-top:14px;flex-wrap:nowrap}
+.ch .route .seg{display:none}
+.ch .node{flex:1 1 0;min-width:0;padding:9px 10px}
+.ch .node small{display:none}
+.ch .node span{font-size:15px}
+.hint{margin-top:14px;font-size:10px}
+#dock{gap:6px;padding-left:10px;padding-right:10px;background:linear-gradient(transparent,rgba(5,5,8,.9) 55%)}
+#dock .pill{padding:9px 11px;font-size:12px}
+}
+</style>
 <section class="ch" id="who" data-name="Who">
   <div class="wrap">
     <div class="eyebrow"><b>01</b><hr>Chapter</div>
@@ -1392,7 +1412,7 @@ function frame(ts){
   g.globalAlpha=1;
 
   const s0=Math.min(W*.2,H*.11);
-  const uA=kf(KF.ugvA),s=s0*kf(KF.ugvS),gy=H*kf(KF.ugvY),ux=W*kf(KF.ugvX)+px*10;
+  const uA=kf(KF.ugvA)*(W<600?.4:1),s=s0*kf(KF.ugvS),gy=H*kf(KF.ugvY),ux=W*kf(KF.ugvX)+px*10;
   const fog=w(1);
   const off=t*80+scrollY*.4;
   const dist=off/s;
@@ -1459,7 +1479,7 @@ function frame(ts){
   }
 
   if(uA>.02)drawUGV(ux,gy,s,dist,t,uA);
-  const tA=kf(KF.tankA);
+  const tA=kf(KF.tankA)*(W<600?.4:1);
   if(tA>.02){const st=s0*kf(KF.tankS);drawTank(W*kf(KF.tankX)+px*6+Math.sin(t*.25)*W*.05,gy,st,off/st,t,tA)}
 
   const sUm=kf(KF.uavS),sU=s0*.55*sUm;
