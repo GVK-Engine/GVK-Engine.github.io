@@ -233,7 +233,7 @@ a.row2:hover{border-color:var(--acc)}
 .ch{padding:84px 16px 92px}
 h1{font-size:clamp(26px,8.4vw,40px)}
 .intro .l2{font-size:16px;line-height:1.4}
-.intro .l3{font-size:12.5px;line-height:1.4}
+.intro .l3{font-size:min(12.5px,2.75vw);line-height:1.4;white-space:nowrap;letter-spacing:0}
 .meta{gap:6px;margin-top:14px}
 .chip{font-size:10px;padding:4px 8px;line-height:1.35}
 .ch .route{flex-direction:row;gap:6px;margin-top:14px;flex-wrap:nowrap}
@@ -416,10 +416,25 @@ h1{font-size:clamp(26px,8.4vw,40px)}
         <a class="go" href="https://github.com/GVK-Engine/assignment1-perception" target="_blank" rel="noopener">Repo ↗</a>
       </div>
       <div class="card big">
+        <span class="tag done">Done</span><span class="tag sim">Simulation</span><span class="tag sim">Recorded images</span>
+        <h3>Space Robotics and AI, four assignments</h3>
+        <p>Course RAS 598. Two controllers tuned on ROS 2, a drone mission in PX4 simulation, and a 3D reconstruction of the Moon from Apollo 17 photographs.</p>
+        <div class="rows two" style="margin-top:8px">
+          <a class="row2" href="https://github.com/GVK-Engine/CartPole-LQR-Controller-ROS2" target="_blank" rel="noopener"><h4>Cart-pole LQR <em>ROS 2 ↗</em></h4><p>State weights raised from diag(1, 1, 10, 10) to diag(100, 50, 100, 10) and force cost from 0.1 to 0.01, with force clipped at 15 N. In the MATLAB check the cart settles near zero in about 2.5 s without overshoot.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/SpaceRobotics-Boustrophedon-Navigator" target="_blank" rel="noopener"><h4>Boustrophedon navigator <em>ROS 2 ↗</em></h4><p>PD gains tuned live in rqt_reconfigure and line spacing cut from 1.0 to 0.5. Cross-track error ended at 0.15 on average and 0.45 at worst. Turning damping went to zero because it caused oscillation.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/RAS-SES-598-Space-Robotics-and-AI/tree/main/assignments/terrain_mapping_drone_control" target="_blank" rel="noopener"><h4>Cylinder estimation and marker landing <em>PX4 ↗</em></h4><p>The drone flies a 15 m circle at 5 m height and sizes cylinders from depth and bounding box. It then picks the nearer of two ArUco markers by depth and lands on it with image-based visual servoing.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/RAS-SES-598-Space-Robotics-and-AI/tree/main/assignments/Photogrammetry%20and%20Gaussian%20Splatting%20on%20Lunar%20Apollo%2017" target="_blank" rel="noopener"><h4>Apollo 17 photogrammetry <em>Metashape, COLMAP ↗</em></h4><p>Moon surface rebuilt from 15 mission photographs in Metashape. COLMAP was also tried and gave slightly worse results. Gaussian splatting in NeRFStudio trained for about 45 minutes.</p></a>
+        </div>
+        <div class="pair">
+          <figure><img class="media fit" src="img/apollo_align.jpg" alt="Metashape view of aligned camera positions and a sparse point cloud of the lunar surface" loading="lazy"><p class="cap">Cameras aligned, 12,775 tie points</p></figure>
+          <figure><img class="media fit" src="img/apollo_mesh.jpg" alt="Metashape mesh of the Apollo 17 rock with camera positions" loading="lazy"><p class="cap">Mesh built from the aligned photos</p></figure>
+          <figure><img class="media fit" src="img/apollo_final.jpg" alt="Final reconstructed 3D model of the Apollo 17 lunar rock" loading="lazy"><p class="cap">Reconstructed model. The Gaussian splat scored PSNR 16.3, SSIM 0.24</p></figure>
+        </div>
+        <a class="go" href="https://github.com/GVK-Engine/RAS-SES-598-Space-Robotics-and-AI/tree/main/assignments" target="_blank" rel="noopener">All four assignments ↗</a>
+      </div>
+      <div class="card big">
         <h3>Control and mechatronics</h3>
         <div class="rows two" style="margin-top:8px">
-          <a class="row2" href="https://github.com/GVK-Engine/CartPole-LQR-Controller-ROS2" target="_blank" rel="noopener"><h4>CartPole LQR <em>ROS 2 ↗</em></h4><p>Cart-pole stabilised with LQR.</p></a>
-          <a class="row2" href="https://github.com/GVK-Engine/SpaceRobotics-Boustrophedon-Navigator" target="_blank" rel="noopener"><h4>Boustrophedon navigator <em>ROS 2 ↗</em></h4><p>PD-controlled lawnmower coverage pattern.</p></a>
           <a class="row2" href="https://github.com/GVK-Engine/foldable-canine-leg-monopaw" target="_blank" rel="noopener"><h4>MonoPaw <em>ESP32 ↗</em></h4><p>Bio-inspired single-leg canine gait testbed, foldable 5-layer laminate.</p></a>
           <div class="row2"><h4>Arduino and Simulink mechatronics<em>Coursework</em></h4><p>Open-loop PWM velocity control of a DC motor with quadrature encoder speed measurement, deployed from Simulink to an Arduino.</p></div>
           <div class="row2"><h4>Heater PWM and sensor filtering<em>Simulink, MATLAB</em></h4><p>Heater driven through three PWM duty-cycle phases (80, 40 and 0 percent, 500 s each), temperature logged, then smoothed with a 3rd-order IIR low-pass filter.</p></div>
