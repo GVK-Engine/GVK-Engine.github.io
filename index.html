@@ -102,6 +102,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
 <div id="rail" aria-hidden="true"><i id="railTick"></i></div>
 <nav id="dock" aria-label="Links">
   <a class="pill" href="https://github.com/GVK-Engine" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="pill" href="Vamshi_Krishna_Gadde_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
   <a class="pill" href="https://www.linkedin.com/in/vamshikrishna-gadde9999" target="_blank" rel="noopener">LinkedIn ↗</a>
   <button class="pill solid" id="toContact" type="button">Contact</button>
 </nav>
@@ -234,6 +235,7 @@ a.row2:hover{border-color:var(--acc)}
       <span class="chip">MS Robotics and Autonomous Systems Engineering, ASU, Dec 2026</span>
       <span class="chip">Autonomy · Field autonomy · Perception</span>
       <span class="chip">Available full-time</span>
+      <span class="chip" id="chipTihan" role="button" tabindex="0" style="cursor:pointer;border-color:#ffd60a;color:#ffd60a">Drone Navigation Intern, TiHAN, IIT Hyderabad · 15+ flight tests · 30% faster control setup ↗</span>
     </div>
     <div class="route" aria-label="Portfolio path">
       <button class="node" type="button" data-go="1"><b>01</b><span>Perceive</span><small>Where robot senses break</small></button>
@@ -324,22 +326,22 @@ a.row2:hover{border-color:var(--acc)}
     <p class="foot">Every figure comes from the linked repo. Fog and rain are simulated on real scans.</p>
     <p class="lede" style="margin-top:34px">Behind each number is a Series 1 project built from the math up. Each one ends with a result and a reason it moved.</p>
 <div class="group"><h3>Series 1 lead projects, full runs</h3><div class="rows">
-      <a class="row2" href="https://github.com/GVK-Engine/day-010-occupancy-network" target="_blank" rel="noopener"><h4>Neural occupancy network<em>Day 10 ↗</em></h4><p>Four-state output: occupied, free confirmed, free assumed, unknown danger. The planning boundary lands at 40 m. 400k training samples.</p><video class="media fit" src="vid/occ3d.mp4" muted loop playsinline preload="metadata" aria-label="Rotating 3D occupancy grid, red occupied, green free confirmed, yellow free assumed, purple unknown danger"></video><video class="media" src="vid/occdemo.mp4" muted loop playsinline preload="metadata" aria-label="Four panel demo on 108 KITTI frames: camera, bird eye occupancy, confidence heatmap and voxel state distribution"></video><div class="stack">PyTorch · CUDA · KITTI</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-009-domain-shift" target="_blank" rel="noopener"><h4>Domain shift analysis<em>Day 9 ↗</em></h4><p>58.4% fewer detections from KITTI to nuScenes. Root cause is the LiDAR beam count: 64 beams against 32.</p><video class="media fit" src="vid/domain.mp4" muted loop playsinline preload="metadata" aria-label="KITTI against nuScenes detections"></video><div class="stack">PyTorch · YOLOv8 · KITTI · nuScenes</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-011-asu-perception" target="_blank" rel="noopener"><h4>ASU campus perception<em>Day 11 ↗</em></h4><p>I filmed 8 scenarios on campus. A golf cart got 0 correct detections in 303 frames, and bollards were called fire hydrants 442 times. The detector has no word for what it has never seen.</p><video class="media" src="vid/germany.mp4" muted loop playsinline preload="metadata" aria-label="Same detector on KITTI Germany and on ASU Arizona footage"></video><div class="stack">YOLOv8 · OpenCV · real footage</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-008-depth-completion" target="_blank" rel="noopener"><h4>LiDAR and camera depth completion<em>Day 8 ↗</em></h4><p>Turns 4.1% sparse LiDAR into 100% depth coverage, scored on an 80/20 holdout.</p><video class="media" src="vid/depth.mp4" muted loop playsinline preload="metadata" aria-label="Sparse LiDAR completed into dense depth"></video><div class="stack">OpenCV · NumPy · KITTI</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/av-overconfidence-mapper" target="_blank" rel="noopener"><h4>AV overconfidence death zone mapper<em>Research ↗</em></h4><p>Confidence reads 82% while accuracy sits at 41% under glare. Divergence starts 20 points before the failure. Simulated curves over 11,000 trials, plus a real YOLOv8 run on KITTI.</p><video class="media" src="vid/deathreal.mp4" muted loop playsinline preload="metadata" aria-label="Real YOLOv8 detections on KITTI with confidence against accuracy"></video><video class="media" src="vid/deathsim.mp4" muted loop playsinline preload="metadata" aria-label="Simulated explainer of the death zone, where confidence stays high while accuracy falls"></video><img class="media fit" src="img/deathmap.jpg" alt="Heatmap of death zone rate by condition and degradation severity" loading="lazy"><div class="stack">PyTorch · YOLOv8 · SciPy</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-010-occupancy-network" target="_blank" rel="noopener"><h4>Neural Occupancy Network <em>Day 10 ↗</em></h4><p>Four-state output: occupied, free confirmed, free assumed, unknown danger. The planning boundary lands at 40 m. 400k training samples.</p><video class="media fit" src="vid/occ3d.mp4" muted loop playsinline preload="metadata" aria-label="Rotating 3D occupancy grid, red occupied, green free confirmed, yellow free assumed, purple unknown danger"></video><video class="media" src="vid/occdemo.mp4" muted loop playsinline preload="metadata" aria-label="Four panel demo on 108 KITTI frames: camera, bird eye occupancy, confidence heatmap and voxel state distribution"></video><div class="stack">PyTorch · CUDA · KITTI</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-009-domain-shift" target="_blank" rel="noopener"><h4>Domain shift analysis <em>Day 9 ↗</em></h4><p>58.4% fewer detections from KITTI to nuScenes. Root cause is the LiDAR beam count: 64 beams against 32.</p><video class="media fit" src="vid/domain.mp4" muted loop playsinline preload="metadata" aria-label="KITTI against nuScenes detections"></video><div class="stack">PyTorch · YOLOv8 · KITTI · nuScenes</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-011-asu-perception" target="_blank" rel="noopener"><h4>ASU campus perception <em>Day 11 ↗</em></h4><p>I filmed 8 scenarios on campus. A golf cart got 0 correct detections in 303 frames, and bollards were called fire hydrants 442 times. The detector has no word for what it has never seen.</p><video class="media" src="vid/germany.mp4" muted loop playsinline preload="metadata" aria-label="Same detector on KITTI Germany and on ASU Arizona footage"></video><div class="stack">YOLOv8 · OpenCV · real footage</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-008-depth-completion" target="_blank" rel="noopener"><h4>LiDAR and camera depth completion <em>Day 8 ↗</em></h4><p>Turns 4.1% sparse LiDAR into 100% depth coverage, scored on an 80/20 holdout.</p><video class="media" src="vid/depth.mp4" muted loop playsinline preload="metadata" aria-label="Sparse LiDAR completed into dense depth"></video><div class="stack">OpenCV · NumPy · KITTI</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/av-overconfidence-mapper" target="_blank" rel="noopener"><h4>AV overconfidence death zone mapper <em>Research ↗</em></h4><p>Confidence reads 82% while accuracy sits at 41% under glare. Divergence starts 20 points before the failure. Simulated curves over 11,000 trials, plus a real YOLOv8 run on KITTI.</p><video class="media" src="vid/deathreal.mp4" muted loop playsinline preload="metadata" aria-label="Real YOLOv8 detections on KITTI with confidence against accuracy"></video><video class="media" src="vid/deathsim.mp4" muted loop playsinline preload="metadata" aria-label="Simulated explainer of the death zone, where confidence stays high while accuracy falls"></video><img class="media fit" src="img/deathmap.jpg" alt="Heatmap of death zone rate by condition and degradation severity" loading="lazy"><div class="stack">PyTorch · YOLOv8 · SciPy</div></a>
     </div></div>
 
     <details class="group fold"><summary>Fundamentals, seven earlier projects</summary><div class="rows two">
-      <a class="row2" href="https://github.com/GVK-Engine/day-001-lidar-obstacle-detection" target="_blank" rel="noopener"><h4>LiDAR obstacle detection<em>Day 1 ↗</em></h4><p>28 objects in 86 ms. Voxel size is a safety setting: 0.4 m voxels made ghost detections.</p></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-003-pointpillars-3d-detector" target="_blank" rel="noopener"><h4>PointPillars 3D detector<em>Day 3 ↗</em></h4><p>2.5M parameters, built and trained from scratch with no pretrained weights. Loss fell 98.9% in 10 epochs.</p></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-004-bev-perception" target="_blank" rel="noopener"><h4>Multi-camera bird's eye view<em>Day 4 ↗</em></h4><p>178 objects from 6 cameras in one top-down view. The ground-plane assumption breaks for tall objects.</p><img class="media fit" src="img/bev.jpg" alt="Six camera coverage fused into one bird's eye view" loading="lazy"></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-005-multi-object-tracking" target="_blank" rel="noopener"><h4>Multi-object tracking, SORT<em>Day 5 ↗</em></h4><p>Kalman filter (filterpy) with Hungarian matching at 1158 FPS on CPU. The detector sets the ceiling, not the tracker.</p><img class="media fit" src="img/tracking.jpg" alt="Tracked pedestrians across MOT17 frames" loading="lazy"></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-007-adverse-weather-perception" target="_blank" rel="noopener"><h4>Adverse weather perception<em>Day 7 ↗</em></h4><p>Rain and fog fail in different ways and need different safety responses. Weather is simulated on real scans.</p></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-002-stereo-depth-analysis" target="_blank" rel="noopener"><h4>Stereo depth safety<em>Day 2 ↗</em></h4><p>Error grows from 1.04 m under 10 m to 8.81 m past 50 m, and it becomes unpredictable.</p></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-006-semantic-segmentation" target="_blank" rel="noopener"><h4>Semantic segmentation<em>Day 6 ↗</em></h4><p>DeepLabV3 at 52.6 FPS steady state on an RTX 4050, 4.5 FPS on frame one. The ROS 2 node here ran in simulation.</p></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-012-series1-capstone" target="_blank" rel="noopener"><h4>Series 1 capstone<em>Day 12 ↗</em></h4><p>All eleven projects in one video, with every output and every finding.</p></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-001-lidar-obstacle-detection" target="_blank" rel="noopener"><h4>LiDAR Obstacle Detection <em>Day 1 ↗</em></h4><p>28 objects in 86 ms. Voxel size is a safety setting: 0.4 m voxels made ghost detections.</p></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-003-pointpillars-3d-detector" target="_blank" rel="noopener"><h4>PointPillars 3D detector <em>Day 3 ↗</em></h4><p>2.5M parameters, built and trained from scratch with no pretrained weights. Loss fell 98.9% in 10 epochs.</p></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-004-bev-perception" target="_blank" rel="noopener"><h4>Multi-camera bird's eye view <em>Day 4 ↗</em></h4><p>178 objects from 6 cameras in one top-down view. The ground-plane assumption breaks for tall objects.</p><img class="media fit" src="img/bev.jpg" alt="Six camera coverage fused into one bird's eye view" loading="lazy"></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-005-multi-object-tracking" target="_blank" rel="noopener"><h4>Multi-object tracking, SORT <em>Day 5 ↗</em></h4><p>Kalman filter (filterpy) with Hungarian matching at 1158 FPS on CPU. The detector sets the ceiling, not the tracker.</p><img class="media fit" src="img/tracking.jpg" alt="Tracked pedestrians across MOT17 frames" loading="lazy"></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-007-adverse-weather-perception" target="_blank" rel="noopener"><h4>Adverse weather perception <em>Day 7 ↗</em></h4><p>Rain and fog fail in different ways and need different safety responses. Weather is simulated on real scans.</p></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-002-stereo-depth-analysis" target="_blank" rel="noopener"><h4>Stereo depth safety <em>Day 2 ↗</em></h4><p>Error grows from 1.04 m under 10 m to 8.81 m past 50 m, and it becomes unpredictable.</p></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-006-semantic-segmentation" target="_blank" rel="noopener"><h4>Semantic segmentation <em>Day 6 ↗</em></h4><p>DeepLabV3 at 52.6 FPS steady state on an RTX 4050, 4.5 FPS on frame one. The ROS 2 node here ran in simulation.</p></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-012-series1-capstone" target="_blank" rel="noopener"><h4>Series 1 capstone <em>Day 12 ↗</em></h4><p>All eleven projects in one video, with every output and every finding.</p></a>
     </div></details>
   </div>
 </section>
@@ -396,12 +398,12 @@ a.row2:hover{border-color:var(--acc)}
       <div class="card big">
         <h3>Control and mechatronics</h3>
         <div class="rows two" style="margin-top:8px">
-          <a class="row2" href="https://github.com/GVK-Engine/CartPole-LQR-Controller-ROS2" target="_blank" rel="noopener"><h4>CartPole LQR<em>ROS 2 ↗</em></h4><p>Cart-pole stabilised with LQR.</p></a>
-          <a class="row2" href="https://github.com/GVK-Engine/SpaceRobotics-Boustrophedon-Navigator" target="_blank" rel="noopener"><h4>Boustrophedon navigator<em>ROS 2 ↗</em></h4><p>PD-controlled lawnmower coverage pattern.</p></a>
-          <a class="row2" href="https://github.com/GVK-Engine/foldable-canine-leg-monopaw" target="_blank" rel="noopener"><h4>MonoPaw<em>ESP32 ↗</em></h4><p>Bio-inspired single-leg canine gait testbed, foldable 5-layer laminate.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/CartPole-LQR-Controller-ROS2" target="_blank" rel="noopener"><h4>CartPole LQR <em>ROS 2 ↗</em></h4><p>Cart-pole stabilised with LQR.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/SpaceRobotics-Boustrophedon-Navigator" target="_blank" rel="noopener"><h4>Boustrophedon navigator <em>ROS 2 ↗</em></h4><p>PD-controlled lawnmower coverage pattern.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/foldable-canine-leg-monopaw" target="_blank" rel="noopener"><h4>MonoPaw <em>ESP32 ↗</em></h4><p>Bio-inspired single-leg canine gait testbed, foldable 5-layer laminate.</p></a>
           <div class="row2"><h4>Arduino and Simulink mechatronics<em>Coursework</em></h4><p>Open-loop PWM velocity control of a DC motor with quadrature encoder speed measurement, deployed from Simulink to an Arduino.</p></div>
           <div class="row2"><h4>Heater PWM and sensor filtering<em>Simulink, MATLAB</em></h4><p>Heater driven through three PWM duty-cycle phases (80, 40 and 0 percent, 500 s each), temperature logged, then smoothed with a 3rd-order IIR low-pass filter.</p></div>
-          <a class="row2" href="https://github.com/GVK-Engine/Simulink-MotorControl" target="_blank" rel="noopener"><h4>Motor control<em>Simulink ↗</em></h4><p>Simulink and MATLAB motor control experiment.</p></a>
+          <a class="row2" href="https://github.com/GVK-Engine/Simulink-MotorControl" target="_blank" rel="noopener"><h4>Motor control <em>Simulink ↗</em></h4><p>Simulink and MATLAB motor control experiment.</p></a>
         </div>
       </div>
 
@@ -512,6 +514,7 @@ a.row2:hover{border-color:var(--acc)}
           <button class="pill" id="copy" type="button" hidden>Copy address</button>
           <a class="pill solid" href="https://www.linkedin.com/in/vamshikrishna-gadde9999" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="pill" href="https://github.com/GVK-Engine" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="pill" href="Vamshi_Krishna_Gadde_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
         </div>
       </div>
       <div class="card">
@@ -1766,6 +1769,7 @@ function setSound(on){
 }
 $("#enterSound").addEventListener("click",()=>{$("#gate").classList.add("off");setSound(true)});
 $("#enterMute").addEventListener("click",()=>{$("#gate").classList.add("off");setSound(false)});
+const ct=$("#chipTihan");ct.addEventListener("click",()=>go(4));ct.addEventListener("keydown",e=>{if(e.key==="Enter")go(4)});
 $("#snd").addEventListener("click",()=>setSound(!audio.want));
 
 if(EMAIL){
