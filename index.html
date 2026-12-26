@@ -301,7 +301,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
     <p class="lede">Step one. A robot can only act on what it senses, so I started by measuring where sensing fails: six failures, on KITTI, nuScenes and real campus footage.</p>
     <div class="atlas">
       <a class="card" href="https://github.com/GVK-Engine/day-009-domain-shift" target="_blank" rel="noopener">
-        <video class="media fit" src="vid/domain.mp4" muted loop playsinline preload="metadata" aria-label="Two LiDAR scans: KITTI Germany with 121 thousand points and nuScenes Singapore with 34 thousand"></video>
+        <video poster="img/p_domain.jpg" class="media fit" src="vid/domain.mp4" muted loop playsinline preload="none" aria-label="Two LiDAR scans: KITTI Germany with 121 thousand points and nuScenes Singapore with 34 thousand"></video>
         <div class="num">58.4<small>%</small></div>
         <h3>Detection drop, KITTI to nuScenes</h3>
         <p>Cause is sensor density, not the scene. 121k points per scan against 34k.</p>
@@ -315,14 +315,14 @@ h1{font-size:clamp(26px,8.4vw,40px)}
         <span class="go">Occupancy network ↗</span>
       </a>
       <a class="card" href="https://github.com/GVK-Engine/day-011-asu-perception" target="_blank" rel="noopener">
-        <video class="media" src="vid/failures.mp4" muted loop playsinline preload="metadata" aria-label="Direct sun glare on campus footage with a golf cart missed by the detector"></video>
+        <video poster="img/p_failures.jpg" class="media" src="vid/failures.mp4" muted loop playsinline preload="none" aria-label="Direct sun glare on campus footage with a golf cart missed by the detector"></video>
         <div class="num">56.5<small>%</small></div>
         <h3>Detection drop in Arizona sun</h3>
         <p>YOLOv8 with standard COCO weights on my own campus footage. The 68M model did worse than the 3.2M one in glare.</p>
         <span class="go">ASU campus ↗</span>
       </a>
       <a class="card" href="https://github.com/GVK-Engine/day-007-adverse-weather-perception" target="_blank" rel="noopener">
-        <video class="media fit" src="vid/weather.mp4" muted loop playsinline preload="metadata" aria-label="LiDAR point cloud losing range as simulated weather worsens"></video>
+        <video poster="img/p_weather.jpg" class="media fit" src="vid/weather.mp4" muted loop playsinline preload="none" aria-label="LiDAR point cloud losing range as simulated weather worsens"></video>
         <div class="num">50<small>to</small>75<small>m</small></div>
         <h3>Where fog breaks LiDAR</h3>
         <p>Simulated fog on real scans. Fails at 50 m, passes at 75 m. Rain at 100 mm/hr is survivable.</p>
@@ -336,7 +336,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
         <span class="go">Death zone mapper ↗</span>
       </a>
       <a class="card" href="https://github.com/GVK-Engine/day-008-depth-completion" target="_blank" rel="noopener">
-        <video class="media" src="vid/depth.mp4" muted loop playsinline preload="metadata" aria-label="LiDAR points projected onto a camera image, colored by depth"></video>
+        <video poster="img/p_depth.jpg" class="media" src="vid/depth.mp4" muted loop playsinline preload="none" aria-label="LiDAR points projected onto a camera image, colored by depth"></video>
         <div class="num">44<small>x</small></div>
         <h3>Lower depth error, 0 to 10 m</h3>
         <p>LiDAR plus camera completion against the stereo baseline. The two were measured on different test setups; protocol in the repo.</p>
@@ -346,11 +346,11 @@ h1{font-size:clamp(26px,8.4vw,40px)}
     <p class="foot">Every figure comes from the linked repo. Fog and rain are simulated on real scans.</p>
     <p class="lede" style="margin-top:34px">Behind each number is a Series 1 study built from the math up. Each one ends with a result and a reason it moved.</p>
 <div class="group"><h3>Series 1 lead projects, full runs</h3><div class="rows">
-      <a class="row2" href="https://github.com/GVK-Engine/day-010-occupancy-network" target="_blank" rel="noopener"><h4>Neural Occupancy Network <em>Day 10 ↗</em></h4><p>Four-state output: occupied, free confirmed, free assumed, unknown danger. The planning boundary lands at 40 m. 400k training samples.</p><video class="media fit" src="vid/occ3d.mp4" muted loop playsinline preload="metadata" aria-label="Rotating 3D occupancy grid, red occupied, green free confirmed, yellow free assumed, purple unknown danger"></video><video class="media" src="vid/occdemo.mp4" muted loop playsinline preload="metadata" aria-label="Four panel demo on 108 KITTI frames: camera, bird eye occupancy, confidence heatmap and voxel state distribution"></video><div class="stack">PyTorch · CUDA · KITTI</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-009-domain-shift" target="_blank" rel="noopener"><h4>Domain shift analysis <em>Day 9 ↗</em></h4><p>58.4% fewer detections from KITTI to nuScenes. Root cause is the LiDAR beam count: 64 beams against 32.</p><video class="media fit" src="vid/domain.mp4" muted loop playsinline preload="metadata" aria-label="KITTI against nuScenes detections"></video><div class="stack">PyTorch · YOLOv8 · KITTI · nuScenes</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-011-asu-perception" target="_blank" rel="noopener"><h4>ASU campus perception <em>Day 11 ↗</em></h4><p>I filmed 8 scenarios on campus. A golf cart got 0 correct detections in 303 frames, and bollards were called fire hydrants 442 times. The detector has no word for what it has never seen.</p><video class="media" src="vid/germany.mp4" muted loop playsinline preload="metadata" aria-label="Same detector on KITTI Germany and on ASU Arizona footage"></video><div class="stack">YOLOv8 · OpenCV · real footage</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/day-008-depth-completion" target="_blank" rel="noopener"><h4>LiDAR and camera depth completion <em>Day 8 ↗</em></h4><p>Turns 4.1% sparse LiDAR into 100% depth coverage, scored on an 80/20 holdout.</p><video class="media" src="vid/depth.mp4" muted loop playsinline preload="metadata" aria-label="Sparse LiDAR completed into dense depth"></video><div class="stack">OpenCV · NumPy · KITTI</div></a>
-      <a class="row2" href="https://github.com/GVK-Engine/av-overconfidence-mapper" target="_blank" rel="noopener"><h4>AV overconfidence death zone mapper <em>Research ↗</em></h4><p>Confidence reads 82% while accuracy sits at 41% under glare. Divergence starts 20 points before the failure. Simulated curves over 11,000 trials, plus a real YOLOv8 run on KITTI.</p><video class="media" src="vid/deathreal.mp4" muted loop playsinline preload="metadata" aria-label="Real YOLOv8 detections on KITTI with confidence against accuracy"></video><video class="media" src="vid/deathsim.mp4" muted loop playsinline preload="metadata" aria-label="Simulated explainer of the death zone, where confidence stays high while accuracy falls"></video><img class="media fit" src="img/deathmap.jpg" alt="Heatmap of death zone rate by condition and degradation severity" loading="lazy"><div class="stack">PyTorch · YOLOv8 · SciPy</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-010-occupancy-network" target="_blank" rel="noopener"><h4>Neural Occupancy Network <em>Day 10 ↗</em></h4><p>Four-state output: occupied, free confirmed, free assumed, unknown danger. The planning boundary lands at 40 m. 400k training samples.</p><video poster="img/p_occ3d.jpg" class="media fit" src="vid/occ3d.mp4" muted loop playsinline preload="none" aria-label="Rotating 3D occupancy grid, red occupied, green free confirmed, yellow free assumed, purple unknown danger"></video><video poster="img/p_occdemo.jpg" class="media" src="vid/occdemo.mp4" muted loop playsinline preload="none" aria-label="Four panel demo on 108 KITTI frames: camera, bird eye occupancy, confidence heatmap and voxel state distribution"></video><div class="stack">PyTorch · CUDA · KITTI</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-009-domain-shift" target="_blank" rel="noopener"><h4>Domain shift analysis <em>Day 9 ↗</em></h4><p>58.4% fewer detections from KITTI to nuScenes. Root cause is the LiDAR beam count: 64 beams against 32.</p><video poster="img/p_domain.jpg" class="media fit" src="vid/domain.mp4" muted loop playsinline preload="none" aria-label="KITTI against nuScenes detections"></video><div class="stack">PyTorch · YOLOv8 · KITTI · nuScenes</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-011-asu-perception" target="_blank" rel="noopener"><h4>ASU campus perception <em>Day 11 ↗</em></h4><p>I filmed 8 scenarios on campus. A golf cart got 0 correct detections in 303 frames, and bollards were called fire hydrants 442 times. The detector has no word for what it has never seen.</p><video poster="img/p_germany.jpg" class="media" src="vid/germany.mp4" muted loop playsinline preload="none" aria-label="Same detector on KITTI Germany and on ASU Arizona footage"></video><div class="stack">YOLOv8 · OpenCV · real footage</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/day-008-depth-completion" target="_blank" rel="noopener"><h4>LiDAR and camera depth completion <em>Day 8 ↗</em></h4><p>Turns 4.1% sparse LiDAR into 100% depth coverage, scored on an 80/20 holdout.</p><video poster="img/p_depth.jpg" class="media" src="vid/depth.mp4" muted loop playsinline preload="none" aria-label="Sparse LiDAR completed into dense depth"></video><div class="stack">OpenCV · NumPy · KITTI</div></a>
+      <a class="row2" href="https://github.com/GVK-Engine/av-overconfidence-mapper" target="_blank" rel="noopener"><h4>AV overconfidence death zone mapper <em>Research ↗</em></h4><p>Confidence reads 82% while accuracy sits at 41% under glare. Divergence starts 20 points before the failure. Simulated curves over 11,000 trials, plus a real YOLOv8 run on KITTI.</p><video poster="img/p_deathreal.jpg" class="media" src="vid/deathreal.mp4" muted loop playsinline preload="none" aria-label="Real YOLOv8 detections on KITTI with confidence against accuracy"></video><video poster="img/p_deathsim.jpg" class="media" src="vid/deathsim.mp4" muted loop playsinline preload="none" aria-label="Simulated explainer of the death zone, where confidence stays high while accuracy falls"></video><img class="media fit" src="img/deathmap.jpg" alt="Heatmap of death zone rate by condition and degradation severity" loading="lazy"><div class="stack">PyTorch · YOLOv8 · SciPy</div></a>
     </div></div>
 
     <details class="group fold"><summary>Fundamentals, seven earlier studies</summary><div class="rows two">
@@ -382,8 +382,8 @@ h1{font-size:clamp(26px,8.4vw,40px)}
           <li>Negative result shipped too: W-MSR does nothing on a ring. 100 paired runs, exactly zero difference.</li>
         </ul>
         <div class="pair two">
-          <figure><video class="media" src="vid/bees_reel.mp4" muted loop playsinline preload="metadata" aria-label="Fifteen second BEES-Sentry reel: Gazebo simulation then Robotarium hardware"></video><p class="cap">15 second reel: Gazebo simulation, then physical robots on the Robotarium testbed</p></figure>
-          <figure><video class="media fit" src="vid/beesbase.mp4" muted loop playsinline preload="metadata" aria-label="Coverage cost after losses, three controllers"></video><p class="cap">Coverage cost after losses, three controllers</p></figure>
+          <figure><video poster="img/p_bees_reel.jpg" class="media" src="vid/bees_reel.mp4" muted loop playsinline preload="none" aria-label="Fifteen second BEES-Sentry reel: Gazebo simulation then Robotarium hardware"></video><p class="cap">15 second reel: Gazebo simulation, then physical robots on the Robotarium testbed</p></figure>
+          <figure><video poster="img/p_beesbase.jpg" class="media fit" src="vid/beesbase.mp4" muted loop playsinline preload="none" aria-label="Coverage cost after losses, three controllers"></video><p class="cap">Coverage cost after losses, three controllers</p></figure>
         </div>
         <a class="go" href="https://github.com/GVK-Engine/BEES-Sentry" target="_blank" rel="noopener">BEES-Sentry repo ↗</a>
       </div>
@@ -392,7 +392,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
         <h3>Energy-aware A* cave planner</h3>
         <p>The simulator charges a penalty every time the robot starts from rest. Pruning an A* path of 114 cells to 15 waypoints, and creeping forward while turning so it never fully stops, cut the run to 27.24 energy units with one startup penalty.</p>
         <div class="pair two">
-          <figure><video class="media" src="vid/planner.mp4" muted loop playsinline preload="metadata" aria-label="RViz and Stage views of the robot driving the pruned A star path"></video><p class="cap">Full run at 2.5x speed: RViz path on the left, Stage simulator on the right</p></figure>
+          <figure><video poster="img/p_planner.jpg" class="media" src="vid/planner.mp4" muted loop playsinline preload="none" aria-label="RViz and Stage views of the robot driving the pruned A star path"></video><p class="cap">Full run at 2.5x speed: RViz path on the left, Stage simulator on the right</p></figure>
           <figure><img class="media fit" src="img/planner_rviz.jpg" alt="RViz view of the raw green A star path and the pruned blue path through the cave" loading="lazy"><p class="cap">Green is raw A*, blue is the pruned path</p></figure>
         </div>
         <a class="go" href="https://github.com/GVK-Engine/assignment2-planning" target="_blank" rel="noopener">Planner repo ↗</a>
@@ -400,7 +400,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
       <div class="card">
         <span class="tag done">Done</span><span class="tag sim">Simulation</span>
         <h3>Bayes filter localization</h3>
-        <video class="media" src="vid/bayes.mp4" muted loop playsinline preload="metadata" aria-label="RViz and Stage during Bayes filter localization"></video>
+        <video poster="img/p_bayes.jpg" class="media" src="vid/bayes.mp4" muted loop playsinline preload="none" aria-label="RViz and Stage during Bayes filter localization"></video>
         <p>A 3D discrete Bayes filter that estimates a robot pose from odometry and landmark sightings. The grid is 80 by 80 by 36, 230,400 cells, in the Stage simulator on ROS 2 Jazzy.</p>
         <ul>
           <li>One range reading makes a ring of belief. A bearing collapses it to an arc, and two or three landmarks give a single peak.</li>
@@ -411,7 +411,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
       <div class="card">
         <span class="tag done">Done</span><span class="tag sim">Recorded data</span>
         <h3>Semantic landmark extraction</h3>
-        <video class="media" src="vid/semantic.mp4" muted loop playsinline preload="metadata" aria-label="Colored cylinders detected in RViz"></video>
+        <video poster="img/p_semantic.jpg" class="media" src="vid/semantic.mp4" muted loop playsinline preload="none" aria-label="Colored cylinders detected in RViz"></video>
         <p>Colored cylinders found in OAK-D Lite point clouds with plane RANSAC, SVD normals and cylinder RANSAC, then labeled by color. ROS 2 Jazzy, played back from rosbags. Results are qualitative.</p>
         <a class="go" href="https://github.com/GVK-Engine/assignment1-perception" target="_blank" rel="noopener">Repo ↗</a>
       </div>
@@ -425,7 +425,7 @@ h1{font-size:clamp(26px,8.4vw,40px)}
           <a class="row2" style="grid-column:1/-1" href="https://github.com/GVK-Engine/RAS-SES-598-Space-Robotics-and-AI/tree/main/assignments/Photogrammetry%20and%20Gaussian%20Splatting%20on%20Lunar%20Apollo%2017" target="_blank" rel="noopener"><h4>Apollo 17 photogrammetry <em>Metashape, COLMAP ↗</em></h4><p>Moon surface rebuilt from 15 mission photographs in Metashape. COLMAP was also tried and gave slightly worse results. Gaussian splatting in NeRFStudio trained for about 45 minutes.</p></a>
         </div>
         <div class="pair two">
-          <figure><video class="media" src="vid/apollo_splat.mp4" muted loop playsinline preload="metadata" aria-label="Gaussian splat flythrough of an Apollo 17 lunar rock with floating artifacts"></video><p class="cap">Gaussian splat flythrough, 25,000 training steps. Floaters remain: PSNR 16.3, SSIM 0.24</p></figure>
+          <figure><video poster="img/p_apollo_splat.jpg" class="media" src="vid/apollo_splat.mp4" muted loop playsinline preload="none" aria-label="Gaussian splat flythrough of an Apollo 17 lunar rock with floating artifacts"></video><p class="cap">Gaussian splat flythrough, 25,000 training steps. Floaters remain: PSNR 16.3, SSIM 0.24</p></figure>
           <figure><img class="media fit" src="img/apollo_mesh_clean.jpg" alt="Photogrammetry mesh of an Apollo 17 lunar rock rendered on white" loading="lazy"><p class="cap">Photogrammetry mesh from 15 photographs, Metashape</p></figure>
         </div>
         <a class="go" href="https://github.com/GVK-Engine/RAS-SES-598-Space-Robotics-and-AI" target="_blank" rel="noopener">Source code ↗</a>
@@ -459,9 +459,9 @@ h1{font-size:clamp(26px,8.4vw,40px)}
           <li>Pattern task: the drone flies a programmed pattern. The green line is the tracked path, drawn from the video by frame differencing.</li>
         </ul>
         <div class="pair">
-          <figure><video class="media" src="vid/drone_top.mp4" muted loop playsinline preload="metadata" aria-label="Overhead view of a drone scanning a floor and landing on a blue pad"></video><p class="cap">Overhead view, scan to landing</p></figure>
-          <figure><video class="media" src="vid/drone_side.mp4" muted loop playsinline preload="metadata" aria-label="Side view of a drone scanning a floor and landing on a blue pad"></video><p class="cap">Side view, scan to landing</p></figure>
-          <figure><video class="media" src="vid/drone_pattern.mp4" muted loop playsinline preload="metadata" aria-label="Drone flying a pattern with its tracked path drawn in green"></video><p class="cap">Pattern flight, tracked path in green</p></figure>
+          <figure><video poster="img/p_drone_top.jpg" class="media" src="vid/drone_top.mp4" muted loop playsinline preload="none" aria-label="Overhead view of a drone scanning a floor and landing on a blue pad"></video><p class="cap">Overhead view, scan to landing</p></figure>
+          <figure><video poster="img/p_drone_side.jpg" class="media" src="vid/drone_side.mp4" muted loop playsinline preload="none" aria-label="Side view of a drone scanning a floor and landing on a blue pad"></video><p class="cap">Side view, scan to landing</p></figure>
+          <figure><video poster="img/p_drone_pattern.jpg" class="media" src="vid/drone_pattern.mp4" muted loop playsinline preload="none" aria-label="Drone flying a pattern with its tracked path drawn in green"></video><p class="cap">Pattern flight, tracked path in green</p></figure>
         </div>
       </div>
       <div class="card big">
@@ -469,15 +469,15 @@ h1{font-size:clamp(26px,8.4vw,40px)}
         <h3>Reactive navigation on iRobot Create 3</h3>
         <p>LiDAR-based obstacle avoidance on a real Create 3 with ROS 2. It stops inside 0.5 m and turns a random 90 to 180 degrees. Each run: drive, stop at an obstacle, turn, drive on.</p>
         <div class="pair">
-          <figure><video class="media" src="vid/nav1.mp4" muted loop playsinline preload="metadata" aria-label="Create 3 reactive navigation, run 1"></video><p class="cap">Run 1</p></figure>
-          <figure><video class="media" src="vid/nav2.mp4" muted loop playsinline preload="metadata" aria-label="Create 3 reactive navigation, run 2"></video><p class="cap">Run 2</p></figure>
-          <figure><video class="media" src="vid/nav3.mp4" muted loop playsinline preload="metadata" aria-label="Create 3 reactive navigation, run 3"></video><p class="cap">Run 3</p></figure>
+          <figure><video poster="img/p_nav1.jpg" class="media" src="vid/nav1.mp4" muted loop playsinline preload="none" aria-label="Create 3 reactive navigation, run 1"></video><p class="cap">Run 1</p></figure>
+          <figure><video poster="img/p_nav2.jpg" class="media" src="vid/nav2.mp4" muted loop playsinline preload="none" aria-label="Create 3 reactive navigation, run 2"></video><p class="cap">Run 2</p></figure>
+          <figure><video poster="img/p_nav3.jpg" class="media" src="vid/nav3.mp4" muted loop playsinline preload="none" aria-label="Create 3 reactive navigation, run 3"></video><p class="cap">Run 3</p></figure>
         </div>
         <a class="go" href="https://github.com/GVK-Engine/create3-reactive-navigator" target="_blank" rel="noopener">Navigator repo ↗</a>
       </div>
       <a class="card big" href="https://github.com/GVK-Engine/MyCobot600-DigitalTwin-MazeSolver" target="_blank" rel="noopener">
         <span class="tag done">Done</span><span class="tag done">Physical robot</span>
-        <video class="media" src="vid/mycobot.mp4" muted loop playsinline preload="metadata" aria-label="MyCobot Pro 600 tracing a solved maze"></video>
+        <video poster="img/p_mycobot.jpg" class="media" src="vid/mycobot.mp4" muted loop playsinline preload="none" aria-label="MyCobot Pro 600 tracing a solved maze"></video>
         <h3>MyCobot Pro 600 digital twin maze solver</h3>
         <p>One overhead image in, joint angles out. Dijkstra solves the maze, inverse kinematics builds the path, and a MATLAB Simscape twin checks it before the real arm runs it.</p>
         <span class="go">MyCobot repo ↗</span>
