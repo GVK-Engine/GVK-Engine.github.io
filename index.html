@@ -537,7 +537,20 @@ h1{font-size:clamp(26px,8.4vw,40px)}
     </div>
     <div class="group"><h3>Skills, with proof</h3></div>
     <div class="skg"><div class="sk"><h4>Perception</h4><p>Proof: 58.4% detection drop from KITTI to nuScenes, 56.5% in Arizona sun</p><div class="tkc"><span>PyTorch</span><span>YOLOv8</span><span>PointPillars</span><span>OpenCV</span><span>Open3D</span><span>PCL</span><span>BEV fusion</span><span>Occupancy</span><span>Tracking</span></div></div><div class="sk"><h4>Autonomy</h4><p>Proof: 12-robot ring held through losses, 8.4 degree error on hardware</p><div class="tkc"><span>SLAM</span><span>Localization</span><span>Planning</span><span>Control</span><span>EKF</span><span>Bayes filter</span><span>A*</span><span>LQR</span><span>Barrier functions</span></div></div><div class="sk"><h4>Robot software</h4><p>Proof: ROS 2 nodes on a real Create 3 and a Gazebo simulation</p><div class="tkc"><span>ROS 2 Humble and Jazzy</span><span>rclpy</span><span>TF2</span><span>rosbag2</span><span>RViz2</span><span>URDF</span><span>Gazebo Harmonic</span><span>Stage</span></div></div><div class="sk"><h4>Languages</h4><p>Proof: every system on this page</p><div class="tkc"><span>Python</span><span>C++</span><span>C</span><span>MATLAB</span><span>Bash</span></div></div><div class="sk"><h4>Hardware</h4><p>Proof: flown, driven and wired by me</p><div class="tkc"><span>iRobot Create 3</span><span>GRITSBot</span><span>OAK-D Lite</span><span>Arduino</span><span>ESP32</span><span>UAV flight hardware</span><span>Robot arm</span></div></div><div class="sk"><h4>Tools and data</h4><p>Proof: repos, tests and datasets are public</p><div class="tkc"><span>Git</span><span>Linux</span><span>CMake</span><span>colcon</span><span>pytest</span><span>Simulink</span><span>CUDA 12.4</span><span>KITTI</span><span>nuScenes</span><span>MOT17</span><span>Cityscapes</span><span>My campus footage</span></div></div></div>
-    <p class="skn"><b>Coursework</b> Multi-Robot Systems, Mobile Robotics, Control Systems, Aerial Robotics, Autonomous Vehicle Engineering, Machine Learning.<br><b>Certifications</b> Johnson &amp; Johnson MedTech robotics job simulation, Siemens Mobility Operations Industrial Engineer job simulation, Introduction to Robotics on AWS, Exploring Autonomous Vehicle Technology (Infosys Springboard), Introduction to Generative AI (Google), Industry 4.0 Operations and Industry 4.0 Foundation for Semiconductor Manufacturing (ASU Fulton Schools of Engineering), MATLAB Fundamentals, Onramp, Programming Techniques, Data Processing and Visualization, and Solving Ordinary Differential Equations with MATLAB (MathWorks).</p>
+    <div class="skn">
+      <div class="skrow"><b>Coursework</b> Multi-Robot Systems, Mobile Robotics, Control Systems, Aerial Robotics, Autonomous Vehicle Engineering, Machine Learning.</div>
+      <div class="skrow"><b>Certifications</b></div>
+      <ul class="certs">
+        <li>Robotics job simulation <em>Johnson &amp; Johnson MedTech</em></li>
+        <li>Operations Industrial Engineer job simulation <em>Siemens Mobility</em></li>
+        <li>Introduction to Robotics on AWS <em>Amazon Web Services</em></li>
+        <li>Exploring Autonomous Vehicle Technology <em>Infosys Springboard</em></li>
+        <li>Introduction to Generative AI <em>Google</em></li>
+        <li>Industry 4.0 Operations for Semiconductor Manufacturing <em>ASU Fulton Schools of Engineering</em></li>
+        <li>Industry 4.0 Foundation for Semiconductor Manufacturing <em>ASU Fulton Schools of Engineering</em></li>
+        <li>MATLAB Fundamentals, Onramp, Programming Techniques, Data Processing and Visualization, Solving Ordinary Differential Equations <em>MathWorks</em></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -632,6 +645,10 @@ h1{font-size:clamp(26px,8.4vw,40px)}
 #who .lede{gap:6px}
 }
 #chipTihan{background:#000;color:#ffd60a;border:0!important;border-radius:0}
+.skn .skrow{margin-top:8px}
+.skn .certs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 20px}
+.skn .certs li{border-left:2px solid var(--acc);padding:2px 0 2px 10px;line-height:1.45}
+.skn .certs em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc)}
 .tag{border-radius:2px}
 .tag::before{content:"\25A0  ";font-size:7px;vertical-align:1px}
 </style>
