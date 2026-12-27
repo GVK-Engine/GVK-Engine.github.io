@@ -2009,7 +2009,7 @@ const vio=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isI
   vs.forEach(v=>near.observe(v));
   let i=0;
   const worker=async()=>{while(i<vs.length){const v=vs[i++];await start(v)}};
-  worker();worker();worker();
+  worker();worker();worker();worker();worker();worker();
 })();
 document.querySelectorAll("main video").forEach(v=>vio.observe(v));
 requestAnimationFrame(frame);
