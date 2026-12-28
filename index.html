@@ -2024,26 +2024,54 @@ document.querySelectorAll("main video").forEach(v=>vio.observe(v));
 requestAnimationFrame(frame);
 
 (function(){
-  const API="https://abacus.jasoncameron.dev",NS="gvk1e6cefefe244",SECRET="#me-e3123cc8";
-  const call=(op,k)=>fetch(API+"/"+op+"/"+NS+"/"+k).then(r=>r.json()).then(j=>j.value).catch(()=>null);
+  const API="https://abacus.jasoncameron.dev",NS="gvkd1e776be3b88",SECRET="#me-e3123cc8";
+  const call=(op,k)=>fetch(API+"/"+op+"/"+NS+"/"+k).then(r=>r.json()).then(j=>typeof j.value==="number"?j.value:0).catch(()=>null);
   const owner=()=>{try{return localStorage.getItem("gvk_owner")==="1"}catch(e){return false}};
   if(location.hash===SECRET){try{localStorage.setItem("gvk_owner","1")}catch(e){}}
+  const mi=()=>Math.floor(Date.now()/60000);
   if(!owner()){
     try{
       if(!sessionStorage.getItem("gvk_s")){sessionStorage.setItem("gvk_s","1");call("hit","views")}
       if(!localStorage.getItem("gvk_v")){localStorage.setItem("gvk_v","1");call("hit","visitors")}
     }catch(e){}
+    let lm=-1,lh=-1;
+    const beat=()=>{
+      if(document.hidden)return;
+      const m=mi(),h=Math.floor(m/60);
+      if(m!==lm){lm=m;call("hit","m"+m)}
+      if(h!==lh){lh=h;call("hit","h"+h)}
+    };
+    beat();setInterval(beat,30000);
+    document.addEventListener("visibilitychange",beat);
   }
+  const ago=n=>n<1?"just now":n<60?n+" min ago":Math.floor(n/60)+" h ago";
+  const refresh=async d=>{
+    const m=mi(),h=Math.floor(m/60);
+    const mk=[],hk=[];
+    for(let i=0;i<15;i++)mk.push(call("get","m"+(m-i)));
+    for(let i=0;i<48;i++)hk.push(call("get","h"+(h-i)));
+    const [v,u,...rest]=await Promise.all([call("get","views"),call("get","visitors"),...mk,...hk]);
+    const mv=rest.slice(0,15),hv=rest.slice(15);
+    const online=Math.max(mv[0]||0,mv[1]||0);
+    let last="no visits yet";
+    const fm=mv.findIndex(x=>x>0);
+    if(fm>=0)last=ago(fm);
+    else{const fh=hv.findIndex(x=>x>0);if(fh>=0)last=ago(Math.max(60,fh*60))}
+    const n=x=>x===null?"n/a":x;
+    d.textContent="";
+    [["ONLINE NOW",online>0?online+" viewing":"0 viewing"],["LAST VIEWED",last],["TOTAL VIEWS",n(v)],["TOTAL VISITORS",n(u)]].forEach(r=>{
+      const row=document.createElement("div");row.textContent=r[0]+"  "+r[1];d.appendChild(row)
+    });
+  };
+  let timer=null;
   const show=()=>{
     if(location.hash!==SECRET||document.getElementById("gvkstat"))return;
     try{localStorage.setItem("gvk_owner","1")}catch(e){}
     const d=document.createElement("div");d.id="gvkstat";
-    d.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;background:#000;color:#ffd60a;border:1px solid #ffd60a;padding:10px 14px;font:500 12px/1.5 monospace;letter-spacing:.04em";
-    d.textContent="VIEWS ...";
+    d.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;background:#000;color:#ffd60a;border:1px solid #ffd60a;padding:10px 14px;font:500 12px/1.7 monospace;letter-spacing:.04em;white-space:pre";
+    d.textContent="loading ...";
     document.body.appendChild(d);
-    Promise.all([call("get","views"),call("get","visitors")]).then(([v,u])=>{
-      d.textContent="VIEWS "+(v===null?"n/a":v)+"  |  VISITORS "+(u===null?"n/a":u);
-    });
+    refresh(d);timer=setInterval(()=>refresh(d),20000);
   };
   show();
   addEventListener("hashchange",show);
