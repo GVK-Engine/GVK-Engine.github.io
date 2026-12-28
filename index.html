@@ -2029,9 +2029,13 @@ requestAnimationFrame(frame);
   const owner=()=>{try{return localStorage.getItem("gvk_owner")==="1"}catch(e){return false}};
   if(location.hash===SECRET){try{localStorage.setItem("gvk_owner","1")}catch(e){}}
   const mi=()=>Math.floor(Date.now()/60000);
+  const TZ={timeZone:"America/Phoenix"};
+  const day=()=>new Date().toLocaleDateString("en-CA",TZ).replace(/-/g,"");
+  const clock=t=>new Date(t).toLocaleTimeString("en-US",{...TZ,hour:"numeric",minute:"2-digit",second:"2-digit"});
+  const clockM=t=>new Date(t).toLocaleTimeString("en-US",{...TZ,hour:"numeric",minute:"2-digit"});
   if(!owner()){
     try{
-      if(!sessionStorage.getItem("gvk_s")){sessionStorage.setItem("gvk_s","1");call("hit","views")}
+      if(!sessionStorage.getItem("gvk_s")){sessionStorage.setItem("gvk_s","1");call("hit","views");call("hit","d"+day())}
       if(!localStorage.getItem("gvk_v")){localStorage.setItem("gvk_v","1");call("hit","visitors")}
     }catch(e){}
     let lm=-1,lh=-1;
@@ -2052,19 +2056,20 @@ requestAnimationFrame(frame);
     const nm=full?15:2;
     for(let i=0;i<nm;i++)mk.push(call("get","m"+(m-i)));
     if(full)for(let i=0;i<48;i++)hk.push(call("get","h"+(h-i)));
-    const [v,u,...rest]=await Promise.all([call("get","views"),call("get","visitors"),...mk,...hk]);
+    const [v,u,t,...rest]=await Promise.all([call("get","views"),call("get","visitors"),call("get","d"+day()),...mk,...hk]);
     const mv=rest.slice(0,nm),hv=rest.slice(nm);
     const online=Math.max(mv[0]||0,mv[1]||0);
     if(full){
       cache.at=Date.now();
       const fm=mv.findIndex(x=>x>0);
-      if(fm>=0)cache.last=ago(fm);
-      else{const fh=hv.findIndex(x=>x>0);cache.last=fh>=0?ago(Math.max(60,fh*60)):"no visits yet"}
-    }else if(online>0)cache.last="just now";
+      if(fm>=0)cache.last=ago(fm)+" ("+clockM((m-fm)*60000)+")";
+      else{const fh=hv.findIndex(x=>x>0);cache.last=fh>=0?ago(Math.max(60,fh*60))+" ("+clockM((h-fh)*3600000)+")":"no visits yet"}
+    }else if(online>0)cache.last="just now ("+clockM(Date.now())+")";
     const n=x=>x===null?"n/a":x;
     d.textContent="";
-    [["ONLINE NOW",online+" viewing"],["LAST VIEWED",cache.last],["TOTAL VIEWS",n(v)],["TOTAL VISITORS",n(u)]].forEach(r=>{
-      const row=document.createElement("div");row.textContent=r[0]+"  "+r[1];d.appendChild(row)
+    const rows=[["TIME NOW",clock(Date.now())],["ONLINE NOW",online+" viewing"],["LAST VIEWED",cache.last],["TODAY VIEWS",n(t)],["TOTAL VIEWS",n(v)],["TOTAL VISITORS",n(u)]];
+    rows.forEach((r,i)=>{
+      const row=document.createElement("div");row.textContent=r[0]+"  "+r[1];if(i===0)row.id="gvkclock";d.appendChild(row)
     });
   };
   let timer=null;
@@ -2075,7 +2080,7 @@ requestAnimationFrame(frame);
     d.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;background:#000;color:#ffd60a;border:1px solid #ffd60a;padding:10px 14px;font:500 12px/1.7 monospace;letter-spacing:.04em;white-space:pre";
     d.textContent="loading ...";
     document.body.appendChild(d);
-    refresh(d);timer=setInterval(()=>refresh(d),2000);
+    refresh(d);timer=setInterval(()=>refresh(d),2000);setInterval(()=>{const c=document.getElementById("gvkclock");if(c)c.textContent="TIME NOW  "+clock(Date.now())},1000);
   };
   show();
   addEventListener("hashchange",show);
