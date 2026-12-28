@@ -1995,6 +1995,15 @@ $("#copy").addEventListener("click",async e=>{
 
 const vio=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()})},{threshold:.25});
 
+
+setInterval(()=>{
+  const h=innerHeight;
+  document.querySelectorAll("video").forEach(v=>{
+    const r=v.getBoundingClientRect();
+    const vis=r.bottom>h*.1&&r.top<h*.9&&r.width>0;
+    if(vis&&v.paused){const p=v.play();if(p)p.catch(()=>{})}
+  });
+},600);
 (function(){
   const vs=[...document.querySelectorAll("video")],started=new Set();
   const start=v=>new Promise(res=>{
@@ -2003,7 +2012,7 @@ const vio=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isI
     let d=false;const fin=()=>{if(!d){d=true;res()}};
     v.addEventListener("canplaythrough",fin,{once:true});
     v.addEventListener("error",fin,{once:true});
-    setTimeout(fin,7000);v.load();
+    setTimeout(fin,7000);if(v.readyState===0)v.load();
   });
   const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start(e.target);near.unobserve(e.target)}}),{rootMargin:"250% 0px"});
   vs.forEach(v=>near.observe(v));
