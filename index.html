@@ -2022,6 +2022,27 @@ setInterval(()=>{
 })();
 document.querySelectorAll("main video").forEach(v=>vio.observe(v));
 requestAnimationFrame(frame);
+
+(function(){
+  const API="https://abacus.jasoncameron.dev",NS="gvk1e6cefefe244",SECRET="#me-e3123cc8";
+  const call=(op,k)=>fetch(API+"/"+op+"/"+NS+"/"+k).then(r=>r.json()).then(j=>j.value).catch(()=>null);
+  const owner=()=>{try{return localStorage.getItem("gvk_owner")==="1"}catch(e){return false}};
+  if(location.hash===SECRET){try{localStorage.setItem("gvk_owner","1")}catch(e){}}
+  if(!owner()){
+    try{
+      if(!sessionStorage.getItem("gvk_s")){sessionStorage.setItem("gvk_s","1");call("hit","views")}
+      if(!localStorage.getItem("gvk_v")){localStorage.setItem("gvk_v","1");call("hit","visitors")}
+    }catch(e){}
+  }
+  if(location.hash===SECRET){
+    Promise.all([call("get","views"),call("get","visitors")]).then(([v,u])=>{
+      const d=document.createElement("div");
+      d.style.cssText="position:fixed;right:14px;bottom:14px;z-index:99999;background:#000;color:#ffd60a;border:1px solid #ffd60a;padding:10px 14px;font:500 12px/1.5 monospace;letter-spacing:.04em";
+      d.textContent="VIEWS "+(v===null?"n/a":v)+"  |  VISITORS "+(u===null?"n/a":u);
+      document.body.appendChild(d);
+    });
+  }
+})();
 </script>
 </body>
 </html>
