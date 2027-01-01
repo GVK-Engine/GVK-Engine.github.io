@@ -1,6 +1,6 @@
 # Vamshi Krishna Gadde
 
-Robotics portfolio: perception, autonomy and field robots.
+Robotics portfolio: perception, autonomy and fi eld robots.
 
 Live site: https://vamshikrishna-gadde.vercel.app
 
