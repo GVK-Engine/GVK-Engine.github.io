@@ -766,6 +766,7 @@ function poke(cx,cy,p){
 let down=null;
 addEventListener("pointerdown",e=>{
   if(!$("#gate").classList.contains("off"))return;
+  gunshot();
   down={x:e.clientX,y:e.clientY,t:performance.now()};
   poke(e.clientX,e.clientY,1);
 });
@@ -1814,6 +1815,26 @@ function boomHit(n,f0,f1,dur,vol){
   o.type="sine";o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+dur);
   gn.gain.setValueAtTime(vol,n);gn.gain.exponentialRampToValueAtTime(.0005,n+dur);
   o.connect(gn);gn.connect(audio.sfx);o.start(n);o.stop(n+dur+.05);
+}
+let lastShot=0;
+function gunshot(){
+  if(!audio.on||!audio.want||!audio.sfx)return;
+  const t=performance.now();if(t-lastShot<110)return;lastShot=t;
+  try{
+    const n=audio.ac.currentTime+.005,r=Math.random();
+    noiseHit(n,.03,"highpass",3800+r*800,3800,1,.025);
+    noiseHit(n,.09,"bandpass",2400+r*500,900,.9,.08);
+    boomHit(n,190+r*30,42,.16,1);
+    boomHit(n,95,30,.34,.8);
+    noiseHit(n+.01,.22,"lowpass",1800,220,.55,.2);
+    noiseHit(n+.07,.55,"bandpass",700,260,.16,.5);
+    noiseHit(n+.16,.45,"bandpass",1500,500,.07,.42);
+    if(r>.55){
+      const w=n+.09+r*.05;
+      noiseHit(w,.16,"bandpass",5200,1800,.13,.15);
+      boomHit(w+.05,2100,900,.09,.05);
+    }
+  }catch(e){}
 }
 function battle(){
   if(!audio.on||!audio.want||!audio.sfx)return;
